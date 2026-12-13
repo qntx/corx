@@ -43,7 +43,7 @@ corpus base-url:
 corpus-ua *uas:
     corpus/ua-sweep.sh {{ uas }}
 
-# Run the Worker locally (installs wrangler + worker-build via npm/cargo).
+# Run the Worker locally.
 worker-dev:
     cd crates/corx-worker && npx wrangler@4.164.0 dev --var ALLOWED_ORIGINS:http://localhost:5173
 
