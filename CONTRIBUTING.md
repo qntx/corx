@@ -161,8 +161,8 @@ x86_64).
 ## Dependencies
 
 Only depend on versions published at least 7 days ago (the Dependabot
-cooldown matches). Keep `cargo deny check` green. `worker-build` and
-wrangler versions are pinned (0.9.0 and 4.164.0) — bump them deliberately.
+cooldown matches). Keep `cargo deny check` green. The Worker runtime and
+wrangler versions are pinned — bump them deliberately.
 
 ## Versioning and release
 
