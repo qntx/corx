@@ -7,7 +7,7 @@
   // destinations; it cannot reach same-zone/origin hosts.
   "compatibility_flags": ["global_fetch_strictly_public"],
   "build": {
-    "command": "cargo install -q worker-build --locked --version 0.9.0 && worker-build --release"
+    "command": "cargo install -q worker-build --locked --version 0.9.0 --root ../../target/worker-build && ../../target/worker-build/bin/worker-build --release"
   },
   "observability": {
     "enabled": true
