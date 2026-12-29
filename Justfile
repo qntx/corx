@@ -15,7 +15,7 @@ lint:
     cargo clippy --workspace --all-targets --all-features -- -D warnings
     cargo clippy -p corx -p corx-worker --target wasm32-unknown-unknown -- -D warnings
     cargo test --workspace --all-features
-    RUSTDOCFLAGS="-D warnings" cargo doc -p corx --no-deps
+    RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
     cargo deny check
 
 # Strict clippy on the native workspace.

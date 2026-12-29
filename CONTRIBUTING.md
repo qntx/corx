@@ -84,7 +84,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo clippy -p corx -p corx-worker --target wasm32-unknown-unknown -- -D warnings
 cargo test --workspace --all-features
-RUSTDOCFLAGS="-D warnings" cargo doc -p corx --no-deps
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
 cargo deny check
 ```
 
@@ -93,7 +93,16 @@ workspace, and builds `corx` and `corx-worker` for `wasm32-unknown-unknown`.
 
 ## Running locally
 
-Server:
+Quick start:
+
+```bash
+cargo run --release -p corx-server -- --allowed-origins https://app.example.com
+curl 'http://localhost:8080/v1/preview?url=https%3A%2F%2Fexample.com'
+```
+
+`corx --help` lists every flag with its `CORX_*` environment variable. The Worker is configured in `crates/corx-worker/wrangler.jsonc` and deployed with wrangler (`ALLOWED_ORIGINS` must be set).
+
+For iterative development, run the server without `--release`:
 
 ```bash
 cargo run -p corx-server -- --allowed-origins https://app.example.com

@@ -15,6 +15,7 @@ workspace = true
 [[bin]]
 name = "corx"
 path = "src/main.rs"
+doc  = false
 
 [dependencies]
 corx.workspace                        = true
