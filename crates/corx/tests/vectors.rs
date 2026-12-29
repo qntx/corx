@@ -226,7 +226,8 @@ fn apply_headers(
             _ => return Err(format!("header {name} must be string or array")),
         };
         for v in values {
-            let v = HeaderValue::from_str(&v).map_err(|_| "bad header value".to_owned())?;
+            let v =
+                HeaderValue::from_bytes(v.as_bytes()).map_err(|_| "bad header value".to_owned())?;
             res.headers_mut().append(name.clone(), v);
         }
     }
